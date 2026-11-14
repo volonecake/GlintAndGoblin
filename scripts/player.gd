@@ -140,15 +140,21 @@ func _start_roll(input_dir: Vector2) -> void:
 
 	if not is_vertical:
 		sprite.flip_h = roll_dir.x > 0.0
-		var frames := sprite.sprite_frames
-		var length := frames.get_frame_count("slide_left") / frames.get_animation_speed("slide_left")
-		sprite.speed_scale = length / roll_duration
-		sprite.play("slide_left")
+		_play_slide("slide_left")
+	elif roll_dir.y < 0.0:
+		sprite.flip_h = false
+		_play_slide("slide_up")
 	else:
 		sprite.flip_h = false
 		sprite.speed_scale = 1.0
-		sprite.play("walk_down" if roll_dir.y > 0.0 else "walk_up")
-	
+		sprite.play("walk_down")
+		
+func _play_slide(anim: String) -> void:
+	var frames := sprite.sprite_frames
+	var length := frames.get_frame_count(anim) / frames.get_animation_speed(anim)
+	sprite.speed_scale = length / roll_duration
+	sprite.play(anim)
+		
 func _process_roll(delta: float) -> void:
 	roll_time += delta
 	#full speed for the first 60%, then ease out
