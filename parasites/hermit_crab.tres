@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Parasite" format=3 uid="uid://pktk8iact0p0"]
+
+[ext_resource type="Script" uid="uid://uqn1ar463j83" path="res://scripts/parasite.gd" id="1_wu12w"]
+
+[resource]
+script = ExtResource("1_wu12w")
+display_name = "Hermit Crab"

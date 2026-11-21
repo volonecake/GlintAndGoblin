@@ -23,3 +23,10 @@ func show_results(wave: int, best: int, is_new_best: bool) -> void:
 	show()
 	get_tree().paused = true
 	retry_button.grab_focus()
+
+func show_custom(title: String, subtitle: String) -> void:
+	result_label.text = title
+	best_label.text = subtitle
+	show()
+	get_tree().paused = true
+	retry_button.grab_focus()

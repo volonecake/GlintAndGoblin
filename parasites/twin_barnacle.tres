@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="Parasite" format=3 uid="uid://ca5771vy7j78p"]
+
+[ext_resource type="Script" uid="uid://uqn1ar463j83" path="res://scripts/parasite.gd" id="1_4b66r"]
+
+[resource]
+script = ExtResource("1_4b66r")

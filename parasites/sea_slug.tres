@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Parasite" format=3 uid="uid://1xtljueq8s5s"]
+
+[ext_resource type="Script" uid="uid://uqn1ar463j83" path="res://scripts/parasite.gd" id="1_opyky"]
+
+[resource]
+script = ExtResource("1_opyky")
+display_name = "SeaSlug"

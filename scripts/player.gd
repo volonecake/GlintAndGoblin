@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 @export var aim_linger: float = 0.25
@@ -12,6 +13,7 @@ extends CharacterBody2D
 @export var roll_duration: float = 0.35
 @export var roll_cooldown: float = 0.25
 @export var roll_slowdown: float = 600.0   # how quickly the roll bleeds off at the end
+@export var vertical_bias: float = 1.0   # above 1 is when up/down animations win more often on diagonals
 
 @export_group("Shooting")
 @export var fireball_scene: PackedScene
@@ -44,8 +46,35 @@ var health: int
 var hit_timer := 0.0
 var dead := false
 
+var parasites: Array[Parasite] = []
+var base_fire_rate: float
+var base_fireball_speed: float
+var base_max_speed: float
+var base_roll_cooldown: float
+var base_max_health: int
+
 func _ready() -> void:
+	base_fire_rate = fire_rate
+	base_fireball_speed = fireball_speed
+	base_max_speed = max_speed
+	base_roll_cooldown = roll_cooldown
+	base_max_health = max_health
+	parasites = RunState.parasites.duplicate()
+	recalc_stats()
 	health = max_health
+
+func recalc_stats() -> void:
+	fire_rate = base_fire_rate
+	fireball_speed = base_fireball_speed
+	max_speed = base_max_speed
+	roll_cooldown = base_roll_cooldown
+	max_health = base_max_health
+	for p in parasites:
+		fire_rate *= p.fire_rate_mult
+		fireball_speed *= p.fireball_speed_mult
+		max_speed *= p.move_speed_mult
+		roll_cooldown *= p.roll_cooldown_mult
+		max_health += p.bonus_max_health
 
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -75,14 +104,25 @@ func _physics_process(delta: float) -> void:
 
 func _shoot() -> void:
 	fire_cooldown = 1.0 / fire_rate
-	aim_timer = aim_linger  # sprite faces the mouse while shooting
+	aim_timer = aim_linger
+
+	var count := 1
+	var damage_bonus := 0
+	for p in parasites:
+		count += p.extra_fireballs
+		damage_bonus += p.fireball_damage_bonus
 
 	var aim := _aim_dir()
-	var fb: Projectile = fireball_scene.instantiate()
-	fb.global_position = global_position + aim * muzzle_distance
-	fb.velocity = aim * fireball_speed
-	fb.rotation = aim.angle()
-	get_tree().current_scene.add_child(fb)
+	for i in count:
+		# spread the bullets evenly around the aim direction (around 10 degrees apart). this will make the game look more like a bullet hell with bulets being less precise iykwim.
+		var offset_deg := (i - (count - 1) / 2.0) * 10.0
+		var dir := aim.rotated(deg_to_rad(offset_deg))
+		var fb: Projectile = fireball_scene.instantiate()
+		fb.global_position = global_position + aim * muzzle_distance
+		fb.velocity = dir * fireball_speed
+		fb.rotation = dir.angle()
+		fb.damage += damage_bonus
+		get_tree().current_scene.add_child(fb)
 
 func _flash() -> void:
 	if flash_tween:
@@ -136,9 +176,10 @@ func _start_roll(input_dir: Vector2) -> void:
 	get_tree().call_group("camera", "add_trauma", 0.08)
 
 	last_facing = roll_dir 
-	var is_vertical := absf(roll_dir.x) < 0.1
 
-	if not is_vertical:
+	var more_vertical := absf(roll_dir.y) * vertical_bias > absf(roll_dir.x)
+
+	if not more_vertical:
 		sprite.flip_h = roll_dir.x > 0.0
 		_play_slide("slide_left")
 	elif roll_dir.y < 0.0:
@@ -147,7 +188,7 @@ func _start_roll(input_dir: Vector2) -> void:
 	else:
 		sprite.flip_h = false
 		sprite.speed_scale = 1.0
-		sprite.play("walk_down")
+		sprite.play("walk_down")   # swap for _play_slide("slide_down") when that art exists
 		
 func _play_slide(anim: String) -> void:
 	var frames := sprite.sprite_frames

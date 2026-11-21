@@ -1,0 +1,129 @@
+[gd_scene format=4 uid="uid://cjy15fdbkcvck"]
+
+[ext_resource type="Script" uid="uid://d0ftyfkq41of5" path="res://scripts/level_base.gd" id="1_lupcc"]
+[ext_resource type="TileSet" uid="uid://dr1424hoby5w4" path="res://textures/maintileset.tres" id="2_16512"]
+[ext_resource type="PackedScene" uid="uid://cpod237j4a3xn" path="res://scenes/player.tscn" id="2_iuurf"]
+[ext_resource type="Script" uid="uid://cqx221tvo8aok" path="res://scripts/door.gd" id="3_16512"]
+[ext_resource type="Texture2D" uid="uid://cu8b8wcjli8h7" path="res://textures/playeranims/door-glintandgoblin.png" id="4_fvm8t"]
+[ext_resource type="Script" uid="uid://denwp78i6twv" path="res://scripts/wave_manager.gd" id="5_qymdx"]
+[ext_resource type="Script" uid="uid://dc7c6ampv6uh8" path="res://scripts/wave_enemy.gd" id="6_nr62g"]
+[ext_resource type="PackedScene" uid="uid://ctwafw64w0nxy" path="res://scenes/slime.tscn" id="7_e8gle"]
+[ext_resource type="PackedScene" uid="uid://ci33ycc04xwsi" path="res://scenes/lizard.tscn" id="8_2dnjq"]
+[ext_resource type="Theme" uid="uid://du7gqcfumtqgv" path="res://textures/new_theme.tres" id="9_33upf"]
+[ext_resource type="Script" uid="uid://dgoexqdwwy1oy" path="res://scripts/hearts_display.gd" id="10_jd7v3"]
+[ext_resource type="Texture2D" uid="uid://btrnivdj1aiw1" path="res://textures/pleayer_fullhearts_atlas.tres" id="11_xfv1e"]
+[ext_resource type="Texture2D" uid="uid://8jm1msh8ch1s" path="res://textures/pleayer_halfhearts_atlas.tres" id="12_pogld"]
+[ext_resource type="Texture2D" uid="uid://clq3d7svflx0q" path="res://textures/pleayernohearts_atlas.tres" id="13_grkx2"]
+[ext_resource type="PackedScene" uid="uid://c8ftecr3tjhk7" path="res://scenes/pause_menu.tscn" id="14_lieln"]
+[ext_resource type="PackedScene" uid="uid://dnq6x0a8ka1od" path="res://scenes/game_over.tscn" id="15_cp3px"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h25qb"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1l66c"]
+size = Vector2(32, 32)
+
+[sub_resource type="Resource" id="Resource_tefeu"]
+script = ExtResource("6_nr62g")
+scene = ExtResource("7_e8gle")
+metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
+
+[sub_resource type="Resource" id="Resource_81uaw"]
+script = ExtResource("6_nr62g")
+scene = ExtResource("8_2dnjq")
+cost = 2
+min_wave = 3
+weight = 0.8
+metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
+
+[sub_resource type="LabelSettings" id="LabelSettings_c4rsr"]
+
+[node name="level_01" type="Node2D" unique_id=578114301]
+script = ExtResource("1_lupcc")
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1984970456]
+position = Vector2(8, 8)
+tile_map_data = PackedByteArray("AAACAAAAAgABAAAAAAAEAAAAAgABAAAAAAAGAAAAAgABAAAAAAAIAAAAAgABAAAAAAAKAAAAAgABAAAAAAAMAAAAAgABAAAAAAAOAAAAAgABAAAAAAAQAAAAAgABAAAAAAASAAAAAgABAAAAAAAUAAAAAgABAAAAAAAWAAAAAgABAAAAAAAYAAAAAgABAAAAAAAaAAAAAgABAAAAAAAcAAAAAgABAAAAAAAAAAAAAgABAAAAAAD+/wAAAgABAAAAAAD8/wAAAgABAAAAAAD6/wAAAgAAAAAAAAD6/wIAAgAAAAEAAAD6/wQAAgAAAAEAAAD6/wYAAgAAAAEAAAD6/wgAAgAAAAEAAAA=")
+tile_set = ExtResource("2_16512")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=809343798]
+
+[node name="Entities" type="Node2D" parent="." unique_id=168002112]
+y_sort_enabled = true
+
+[node name="Player" parent="Entities" unique_id=1512775865 instance=ExtResource("2_iuurf")]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1297151824]
+
+[node name="Door" type="Area2D" parent="." unique_id=1190464427]
+position = Vector2(96, 0)
+script = ExtResource("3_16512")
+
+[node name="Sprite2D" type="Sprite2D" parent="Door" unique_id=2031948397]
+texture = ExtResource("4_fvm8t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1635914430]
+shape = SubResource("RectangleShape2D_h25qb")
+
+[node name="Blocker" type="StaticBody2D" parent="Door" unique_id=318849801]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door/Blocker" unique_id=847596729]
+shape = SubResource("RectangleShape2D_1l66c")
+
+[node name="WaveManager" type="Node" parent="." unique_id=1013845608 node_paths=PackedStringArray("entities", "spawn_points")]
+script = ExtResource("5_qymdx")
+entities = NodePath("")
+spawn_points = NodePath("")
+enemy_pool = Array[ExtResource("6_nr62g")]([SubResource("Resource_tefeu"), SubResource("Resource_81uaw")])
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=333828697]
+
+[node name="Banner" type="Label" parent="HUD" unique_id=1305890366]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_33upf")
+metadata/_edit_use_anchors_ = true
+
+[node name="Labels" type="Control" parent="HUD" unique_id=1949491089]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="WaveLabel" type="Label" parent="HUD/Labels" unique_id=944548263]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 4.0
+anchor_right = 0.8
+anchor_bottom = 4.0
+offset_top = 64.0
+offset_right = 96.0
+offset_bottom = 87.0
+theme = ExtResource("9_33upf")
+text = "WAVE: 67"
+label_settings = SubResource("LabelSettings_c4rsr")
+metadata/_edit_use_anchors_ = true
+
+[node name="Hearts" type="HBoxContainer" parent="HUD" unique_id=2118963709]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_jd7v3")
+full_texture = ExtResource("11_xfv1e")
+half_texture = ExtResource("12_pogld")
+empty_texture = ExtResource("13_grkx2")
+
+[node name="PauseMenu" parent="." unique_id=939579672 instance=ExtResource("14_lieln")]
+visible = false
+
+[node name="GameOver" parent="." unique_id=1736021026 instance=ExtResource("15_cp3px")]
+visible = false

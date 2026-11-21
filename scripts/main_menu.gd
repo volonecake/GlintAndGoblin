@@ -26,8 +26,8 @@ func _ready() -> void:
 	options_button.pressed.connect(func(): _show_only(quit_panel, cancel_button))
 
 	arena_button.pressed.connect(func(): _fade_to_scene(ARENA_SCENE))
-	dungeon_button.disabled = true   # enable once dungeon mode exists
-	back_button.pressed.connect(func(): _fade_to_panel(main_panel, start_button))
+	dungeon_button.pressed.connect(func(): _fade_then(RunState.start_run))
+	back_button.pressed.connect(func(): _fade_to_panel(null, start_button))
 
 	quit_button.pressed.connect(get_tree().quit)
 	cancel_button.pressed.connect(func(): _show_only(main_panel, start_button))
@@ -53,6 +53,14 @@ func _fade(to_alpha: float) -> void:
 	var tw := create_tween()
 	tw.tween_property(fade, "modulate:a", to_alpha, FADE_TIME)
 	await tw.finished
+
+func _fade_then(action: Callable) -> void:
+	if busy:
+		return
+	busy = true
+	fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	await _fade(1.0)
+	action.call()
 
 func _fade_to_panel(panel: Control, focus_target: Button) -> void:
 	if busy:
