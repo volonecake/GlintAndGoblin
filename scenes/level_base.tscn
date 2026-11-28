@@ -68,9 +68,19 @@ shape = SubResource("RectangleShape2D_1l66c")
 
 [node name="WaveManager" type="Node" parent="." unique_id=1013845608 node_paths=PackedStringArray("entities", "spawn_points")]
 script = ExtResource("3_8t3pq")
-entities = NodePath("")
-spawn_points = NodePath("")
+entities = NodePath("../Entities")
+spawn_points = NodePath("../SpawnPoints")
 enemy_pool = Array[ExtResource("4_2rdwc")]([SubResource("Resource_tefeu"), SubResource("Resource_81uaw")])
+base_budget = null
+budget_per_wave = null
+health_scale_per_wave = null
+speed_scale_per_wave = null
+max_speed_mult = null
+max_alive = null
+intermission = null
+spawn_interval = null
+min_spawn_distance = null
+spawn_batch = null
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=333828697]
 
@@ -117,6 +127,15 @@ script = ExtResource("8_wj5ly")
 full_texture = ExtResource("9_g5705")
 half_texture = ExtResource("10_3iqh6")
 empty_texture = ExtResource("11_krfcf")
+
+[node name="Fade" type="ColorRect" parent="HUD" unique_id=375288335]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="PauseMenu" parent="." unique_id=939579672 instance=ExtResource("12_e41s2")]
 visible = false

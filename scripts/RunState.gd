@@ -1,11 +1,11 @@
 extends Node
 
 const LEVELS: Array[String] = [
-	"res://scenes/levels/level_01.tscn",
-	"res://scenes/levels/level_02.tscn",
-	"res://scenes/levels/level_03.tscn",
-	"res://scenes/levels/level_04.tscn",
-	"res://scenes/levels/level_05.tscn",
+	"res://scenes/Levels/level_01.tscn",
+	"res://scenes/Levels/level_02.tscn",
+	"res://scenes/Levels/level_03.tscn",
+	"res://scenes/Levels/level_04.tscn",
+	"res://scenes/Levels/level_05.tscn",
 ]
 const PICK_SCENE := "res://scenes/parasite_pick.tscn"
 const VICTORY_SCENE := "res://scenes/victory.tscn"

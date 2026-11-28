@@ -27,9 +27,11 @@ layout_mode = 2
 
 [node name="ResultLabel" type="Label" parent="Center/VBox" unique_id=229416191]
 layout_mode = 2
+theme = ExtResource("2_tbwuq")
 
 [node name="BestLabel" type="Label" parent="Center/VBox" unique_id=898453486]
 layout_mode = 2
+theme = ExtResource("2_tbwuq")
 
 [node name="RetryButton" type="Button" parent="Center/VBox" unique_id=675168246]
 layout_mode = 2

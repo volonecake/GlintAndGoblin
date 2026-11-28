@@ -7,10 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://cu8b8wcjli8h7" path="res://textures/playeranims/door-glintandgoblin.png" id="4_fvm8t"]
 [ext_resource type="Script" uid="uid://denwp78i6twv" path="res://scripts/wave_manager.gd" id="5_qymdx"]
 [ext_resource type="Script" uid="uid://dc7c6ampv6uh8" path="res://scripts/wave_enemy.gd" id="6_nr62g"]
-[ext_resource type="PackedScene" uid="uid://ctwafw64w0nxy" path="res://scenes/slime.tscn" id="7_e8gle"]
-[ext_resource type="PackedScene" uid="uid://ci33ycc04xwsi" path="res://scenes/lizard.tscn" id="8_2dnjq"]
+[ext_resource type="Script" uid="uid://240px00d1s3j" path="res://scripts/wave_def.gd" id="8_fvm8t"]
 [ext_resource type="Theme" uid="uid://du7gqcfumtqgv" path="res://textures/new_theme.tres" id="9_33upf"]
+[ext_resource type="Script" uid="uid://05r4blk04snx" path="res://scripts/spawn_group.gd" id="9_qymdx"]
 [ext_resource type="Script" uid="uid://dgoexqdwwy1oy" path="res://scripts/hearts_display.gd" id="10_jd7v3"]
+[ext_resource type="PackedScene" uid="uid://ctwafw64w0nxy" path="res://scenes/slime.tscn" id="10_nr62g"]
+[ext_resource type="PackedScene" uid="uid://ci33ycc04xwsi" path="res://scenes/lizard.tscn" id="11_e8gle"]
 [ext_resource type="Texture2D" uid="uid://btrnivdj1aiw1" path="res://textures/pleayer_fullhearts_atlas.tres" id="11_xfv1e"]
 [ext_resource type="Texture2D" uid="uid://8jm1msh8ch1s" path="res://textures/pleayer_halfhearts_atlas.tres" id="12_pogld"]
 [ext_resource type="Texture2D" uid="uid://clq3d7svflx0q" path="res://textures/pleayernohearts_atlas.tres" id="13_grkx2"]
@@ -23,18 +25,80 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1l66c"]
 size = Vector2(32, 32)
 
-[sub_resource type="Resource" id="Resource_tefeu"]
+[sub_resource type="Resource" id="Resource_vrlc5"]
 script = ExtResource("6_nr62g")
-scene = ExtResource("7_e8gle")
+scene = ExtResource("10_nr62g")
 metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
 
-[sub_resource type="Resource" id="Resource_81uaw"]
+[sub_resource type="Resource" id="Resource_a820c"]
+script = ExtResource("9_qymdx")
+enemy = SubResource("Resource_vrlc5")
+count = 8
+metadata/_custom_type_script = "uid://05r4blk04snx"
+
+[sub_resource type="Resource" id="Resource_u2nt4"]
+script = ExtResource("8_fvm8t")
+groups = Array[ExtResource("9_qymdx")]([SubResource("Resource_a820c")])
+metadata/_custom_type_script = "uid://240px00d1s3j"
+
+[sub_resource type="Resource" id="Resource_rn3g4"]
 script = ExtResource("6_nr62g")
-scene = ExtResource("8_2dnjq")
+scene = ExtResource("11_e8gle")
 cost = 2
-min_wave = 3
-weight = 0.8
+min_wave = 2
+weight = 1.5
 metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
+
+[sub_resource type="Resource" id="Resource_jf7ai"]
+script = ExtResource("9_qymdx")
+enemy = SubResource("Resource_rn3g4")
+count = 8
+metadata/_custom_type_script = "uid://05r4blk04snx"
+
+[sub_resource type="Resource" id="Resource_dwcww"]
+script = ExtResource("6_nr62g")
+scene = ExtResource("10_nr62g")
+metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
+
+[sub_resource type="Resource" id="Resource_sniy4"]
+script = ExtResource("9_qymdx")
+enemy = SubResource("Resource_dwcww")
+count = 12
+metadata/_custom_type_script = "uid://05r4blk04snx"
+
+[sub_resource type="Resource" id="Resource_sb2wb"]
+script = ExtResource("8_fvm8t")
+groups = Array[ExtResource("9_qymdx")]([SubResource("Resource_jf7ai"), SubResource("Resource_sniy4")])
+metadata/_custom_type_script = "uid://240px00d1s3j"
+
+[sub_resource type="Resource" id="Resource_agiij"]
+script = ExtResource("6_nr62g")
+scene = ExtResource("10_nr62g")
+metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
+
+[sub_resource type="Resource" id="Resource_5neio"]
+script = ExtResource("9_qymdx")
+enemy = SubResource("Resource_agiij")
+count = 15
+metadata/_custom_type_script = "uid://05r4blk04snx"
+
+[sub_resource type="Resource" id="Resource_6wgcq"]
+script = ExtResource("6_nr62g")
+scene = ExtResource("11_e8gle")
+cost = 2
+weight = 1.5
+metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
+
+[sub_resource type="Resource" id="Resource_fclia"]
+script = ExtResource("9_qymdx")
+enemy = SubResource("Resource_6wgcq")
+count = 12
+metadata/_custom_type_script = "uid://05r4blk04snx"
+
+[sub_resource type="Resource" id="Resource_8gsr0"]
+script = ExtResource("8_fvm8t")
+groups = Array[ExtResource("9_qymdx")]([SubResource("Resource_5neio"), SubResource("Resource_fclia")])
+metadata/_custom_type_script = "uid://240px00d1s3j"
 
 [sub_resource type="LabelSettings" id="LabelSettings_c4rsr"]
 
@@ -43,7 +107,7 @@ script = ExtResource("1_lupcc")
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=1984970456]
 position = Vector2(8, 8)
-tile_map_data = PackedByteArray("AAACAAAAAgABAAAAAAAEAAAAAgABAAAAAAAGAAAAAgABAAAAAAAIAAAAAgABAAAAAAAKAAAAAgABAAAAAAAMAAAAAgABAAAAAAAOAAAAAgABAAAAAAAQAAAAAgABAAAAAAASAAAAAgABAAAAAAAUAAAAAgABAAAAAAAWAAAAAgABAAAAAAAYAAAAAgABAAAAAAAaAAAAAgABAAAAAAAcAAAAAgABAAAAAAAAAAAAAgABAAAAAAD+/wAAAgABAAAAAAD8/wAAAgABAAAAAAD6/wAAAgAAAAAAAAD6/wIAAgAAAAEAAAD6/wQAAgAAAAEAAAD6/wYAAgAAAAEAAAD6/wgAAgAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAACAAAAAgABAAAAAAAEAAAAAgABAAAAAAAGAAAAAgABAAAAAAAIAAAAAgABAAAAAAAKAAAAAgABAAAAAAAMAAAAAgABAAAAAAAOAAAAAgABAAAAAAAQAAAAAgABAAAAAAASAAAAAgABAAAAAAAUAAAAAgABAAAAAAAWAAAAAgABAAAAAAAYAAAAAgABAAAAAAAaAAAAAgABAAAAAAAcAAAAAgABAAAAAAAAAAAAAgABAAAAAAD+/wAAAgABAAAAAAD8/wAAAgABAAAAAAD6/wAAAgAAAAAAAAD6/wIAAgAAAAEAAAD6/wQAAgAAAAEAAAD6/wYAAgAAAAEAAAD6/wgAAgAAAAEAAAD6/woAAgAAAAIAAAD8/woAAgABAAIAAAD+/woAAgABAAIAAAAAAAoAAgABAAIAAAACAAoAAgABAAIAAAAEAAoAAgABAAIAAAAGAAoAAgABAAIAAAAIAAoAAgABAAIAAAAKAAoAAgABAAIAAAD8/wIAAgAAAAMAAAD+/wIAAgABAAMAAAAEAAIAAgABAAMAAAAGAAIAAgABAAMAAAAIAAIAAgABAAMAAAAKAAIAAgABAAMAAAAMAAIAAgABAAMAAAAOAAIAAgABAAMAAAAQAAIAAgABAAMAAAASAAIAAgABAAMAAAAUAAIAAgABAAMAAAAWAAIAAgABAAMAAAAYAAIAAgABAAMAAAAaAAIAAgABAAMAAAAcAAIAAgABAAMAAAAKAAwAAgABAAAAAAAIAAwAAgABAAAAAAAGAAwAAgABAAAAAAAEAAwAAgABAAAAAAACAAwAAgABAAAAAAAAAAwAAgAAAAAAAAAAAA4AAgAAAAEAAAAAABAAAgAAAAEAAAAAABIAAgAAAAEAAAAAABQAAgAAAAEAAAAAABYAAgAAAAEAAAAAABgAAgAAAAIAAAACABgAAgABAAIAAAAEABgAAgABAAIAAAAGABgAAgABAAIAAAAIABgAAgABAAIAAAAKABgAAgABAAIAAAAMABgAAgABAAIAAAACAA4AAgAAAAMAAAAEAA4AAgABAAMAAAAGAA4AAgABAAMAAAAIAA4AAgABAAMAAAAKAA4AAgABAAMAAAAMABoAAgABAAAAAAAKABoAAgABAAAAAAAIABoAAgABAAAAAAAGABoAAgABAAAAAAAEABoAAgABAAAAAAACABoAAgABAAAAAAAAABoAAgAAAAAAAAAAABwAAgAAAAEAAAAAACAAAgAAAAIAAAACACAAAgABAAIAAAAEACAAAgABAAIAAAAGACAAAgABAAIAAAAIACAAAgABAAIAAAAKACAAAgABAAIAAAAMACAAAgABAAIAAAAOACAAAgABAAIAAAAAAB4AAgAAAAEAAAACABwAAgAAAAMAAAAEABwAAgABAAMAAAAGABwAAgABAAMAAAAIABwAAgABAAMAAAAKABwAAgABAAMAAAAMABwAAgACAAMAAAAUABAAAgACAAEAAAAUABIAAgACAAEAAAAUACAAAgABAAIAAAAWABAAAgAAAAAAAAAWABIAAgAAAAEAAAAWACAAAgABAAIAAAAYABAAAgABAAAAAAAYABIAAgAAAAMAAAAYACAAAgABAAIAAAAUAAoAAgACAAAAAAAUAAwAAgACAAEAAAAUAA4AAgACAAEAAAAUABQAAgACAAEAAAAUABYAAgAAAAMAAAAWABQAAgAAAAEAAAAWABYAAgACAAMAAAAaABAAAgABAAAAAAAaABIAAgACAAMAAAAaACAAAgABAAIAAAAcABAAAgACAAAAAAAcABIAAgACAAEAAAAcABQAAgACAAEAAAAcABYAAgACAAEAAAAcABgAAgACAAEAAAAcABoAAgACAAEAAAAcABwAAgACAAEAAAAcAB4AAgACAAEAAAAcACAAAgACAAIAAAAQACAAAgABAAIAAAASACAAAgABAAIAAAASAAoAAgABAAAAAAAQAAoAAgABAAAAAAASAAwAAgACAAMAAAAQAAwAAgABAAMAAAAQAAgAAgABAAIAAAASAAgAAgABAAIAAAAUAAgAAgABAAIAAAAWAAgAAgABAAIAAAAYAAgAAgABAAIAAAAaAAgAAgABAAIAAAAcAAgAAgABAAIAAAAeAAgAAgACAAIAAAAeAAYAAgACAAEAAAAeAAQAAgACAAEAAAAeAAIAAgACAAEAAAAeAAAAAgACAAAAAAACAAIAAgABAAMAAAACABAAAgADAAIAAAAEABAAAgAEAAIAAAAGABAAAgAEAAIAAAAIABAAAgAEAAIAAAAKABAAAgAEAAIAAAAMAA4AAgADAAMAAAAMABAAAgAEAAMAAAACABIAAgADAAMAAAACABQAAgADAAMAAAACABYAAgADAAQAAAAEABYAAgAEAAQAAAAGABYAAgAEAAQAAAAIABYAAgAEAAQAAAAKABYAAgAEAAQAAAAMABYAAgAEAAQAAAAOABgAAgADAAMAAAAOABoAAgADAAMAAAAOABYAAgAEAAMAAAAOABwAAgADAAMAAAAOAB4AAgAEAAEAAAAMAB4AAgAEAAAAAAAKAB4AAgAFAAAAAAAIAB4AAgAFAAEAAAAGAB4AAgADAAAAAAAEAB4AAgAEAAEAAAACAB4AAgAEAAAAAAAQAB4AAgAEAAQAAAASAB4AAgAEAAQAAAAUAB4AAgAEAAQAAAAWAB4AAgAEAAQAAAAYAB4AAgAEAAQAAAAaAB4AAgAFAAQAAAAaABwAAgAFAAMAAAAaABoAAgAFAAMAAAAaABgAAgAFAAMAAAAaABYAAgAFAAMAAAAaABQAAgAFAAIAAAAYABQAAgADAAIAAAAYABYAAgADAAMAAAAWABgAAgAEAAIAAAAUABgAAgAEAAIAAAASABYAAgAFAAMAAAASABQAAgAFAAMAAAASABIAAgAFAAMAAAASABAAAgAFAAMAAAASAA4AAgAFAAIAAAAQAA4AAgAEAAIAAAAOAAwAAgAFAAMAAAAOAA4AAgAEAAMAAAAMAAwAAgADAAMAAAAMAAoAAgADAAMAAAAKAAgAAgAEAAQAAAAIAAgAAgAEAAQAAAAGAAgAAgAEAAQAAAAEAAgAAgAEAAQAAAACAAgAAgAEAAQAAAAAAAgAAgAEAAQAAAD+/wgAAgAEAAQAAAD8/wgAAgADAAQAAAD8/wYAAgADAAMAAAD8/wQAAgADAAIAAAD+/wQAAgAEAAIAAAAAAAQAAgAEAAIAAAACAAQAAgAEAAIAAAAEAAQAAgAEAAIAAAAGAAQAAgAEAAIAAAAIAAQAAgAEAAIAAAAKAAQAAgAEAAIAAAAMAAQAAgAEAAIAAAAOAAQAAgAEAAIAAAAQAAQAAgAEAAIAAAASAAQAAgAEAAIAAAAUAAQAAgAEAAIAAAAWAAQAAgAEAAIAAAAYAAQAAgAEAAIAAAAaAAQAAgAEAAIAAAAcAAQAAgAFAAIAAAAcAAYAAgAFAAQAAAAaAAYAAgAEAAQAAAAYAAYAAgAEAAQAAAAWAAYAAgAEAAQAAAAUAAYAAgAEAAQAAAASAAYAAgAEAAQAAAAQAAYAAgAEAAQAAAAOAAgAAgAFAAMAAAAOAAoAAgAFAAMAAAAMAAgAAgAEAAMAAAAYABgAAgAEAAMAAAASABgAAgAEAAMAAAAYABoAAgADAAAAAAAYABwAAgAFAAEAAAAWABwAAgAEAAAAAAAWABoAAgAFAAEAAAAUABoAAgADAAAAAAAUABwAAgAEAAEAAAASABwAAgAFAAAAAAASABoAAgAEAAEAAAAQABoAAgAEAAAAAAAQABwAAgAFAAEAAAAQABgAAgAEAAEAAAAQABYAAgAEAAAAAAAQABQAAgAEAAAAAAAOABQAAgADAAAAAAAMABQAAgAEAAEAAAAKABQAAgAFAAEAAAAIABQAAgAEAAEAAAAGABQAAgAFAAEAAAAEABQAAgAFAAEAAAAEABIAAgAFAAAAAAAGABIAAgAFAAAAAAAIABIAAgADAAAAAAAKABIAAgAFAAAAAAAMABIAAgAEAAEAAAAOABIAAgAFAAEAAAAQABIAAgAEAAAAAAAQABAAAgAEAAAAAAAOABAAAgADAAAAAAD+/wYAAgAEAAEAAAAAAAYAAgAFAAAAAAACAAYAAgADAAAAAAAEAAYAAgAEAAAAAAAGAAYAAgAEAAAAAAAIAAYAAgADAAAAAAAKAAYAAgADAAAAAAAMAAYAAgAEAAAAAAAOAAYAAgAEAAEAAAA=")
 tile_set = ExtResource("2_16512")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=809343798]
@@ -52,14 +116,37 @@ tile_set = ExtResource("2_16512")
 y_sort_enabled = true
 
 [node name="Player" parent="Entities" unique_id=1512775865 instance=ExtResource("2_iuurf")]
+position = Vector2(53, 364)
+max_health = 6
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1297151824]
 
-[node name="Door" type="Area2D" parent="." unique_id=1190464427]
-position = Vector2(96, 0)
+[node name="Marker2D" type="Marker2D" parent="SpawnPoints" unique_id=738547992]
+position = Vector2(-32, 96)
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnPoints" unique_id=923151789]
+position = Vector2(448, 96)
+
+[node name="Marker2D3" type="Marker2D" parent="SpawnPoints" unique_id=434644812]
+position = Vector2(416, 352)
+
+[node name="Marker2D4" type="Marker2D" parent="SpawnPoints" unique_id=1732849788]
+position = Vector2(288, 256)
+
+[node name="Marker2D5" type="Marker2D" parent="SpawnPoints" unique_id=1329971500]
+position = Vector2(64, 288)
+
+[node name="Marker2D6" type="Marker2D" parent="SpawnPoints" unique_id=1056281362]
+position = Vector2(256, 480)
+
+[node name="Door" type="Area2D" parent="." unique_id=1190464427 node_paths=PackedStringArray("blocker_shape")]
+position = Vector2(16, 48)
+collision_mask = 3
 script = ExtResource("3_16512")
+blocker_shape = NodePath("Blocker/CollisionShape2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="Door" unique_id=2031948397]
+z_index = -1
 texture = ExtResource("4_fvm8t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1635914430]
@@ -72,9 +159,13 @@ shape = SubResource("RectangleShape2D_1l66c")
 
 [node name="WaveManager" type="Node" parent="." unique_id=1013845608 node_paths=PackedStringArray("entities", "spawn_points")]
 script = ExtResource("5_qymdx")
-entities = NodePath("")
-spawn_points = NodePath("")
-enemy_pool = Array[ExtResource("6_nr62g")]([SubResource("Resource_tefeu"), SubResource("Resource_81uaw")])
+entities = NodePath("../Entities")
+spawn_points = NodePath("../SpawnPoints")
+enemy_pool = Array[ExtResource("6_nr62g")]([null])
+fixed_waves = Array[ExtResource("8_fvm8t")]([SubResource("Resource_u2nt4"), SubResource("Resource_sb2wb"), SubResource("Resource_8gsr0")])
+base_budget = 12
+budget_per_wave = 4
+max_alive = 50
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=333828697]
 
@@ -121,6 +212,17 @@ script = ExtResource("10_jd7v3")
 full_texture = ExtResource("11_xfv1e")
 half_texture = ExtResource("12_pogld")
 empty_texture = ExtResource("13_grkx2")
+metadata/_edit_use_anchors_ = true
+
+[node name="Fade" type="ColorRect" parent="HUD" unique_id=1106008595]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="PauseMenu" parent="." unique_id=939579672 instance=ExtResource("14_lieln")]
 visible = false

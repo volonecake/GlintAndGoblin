@@ -4,10 +4,12 @@ extends Node
 signal wave_started(wave: int)
 signal wave_cleared(wave: int)
 signal enemies_changed(remaining: int)
+signal all_waves_cleared
 
 @export var entities: Node2D          # enemies get added here
 @export var spawn_points: Node2D      # parent of the Marker2Ds
 @export var enemy_pool: Array[WaveEnemy] = []
+@export var fixed_waves: Array[WaveDef] = []   # empty = endless budget mode (arena)
 
 @export_group("Difficulty")
 @export var base_budget: int = 4
@@ -21,6 +23,7 @@ signal enemies_changed(remaining: int)
 @export var intermission: float = 3.0
 @export var spawn_interval: float = 0.35
 @export var min_spawn_distance: float = 180.0
+@export var spawn_batch: int = 3   # enemies spawned per tick
 
 var wave := 0
 var alive := 0
@@ -44,22 +47,34 @@ func _run() -> void:
 		if not running:
 			return
 
-		var queue := _build_queue()
+		var queue: Array[WaveEnemy]
+		if fixed_waves.is_empty():
+			queue = _build_queue()
+		else:
+			queue = fixed_waves[wave - 1].build_queue()
 		remaining = queue.size()
 		enemies_changed.emit(remaining)
 
-		for entry in queue:
-			while running and alive >= max_alive:
-				await _wait(0.25)
-			if not running:
-				return
-			_spawn(entry)
+		var i := 0
+		while i < queue.size():
+			for j in spawn_batch:
+				if i >= queue.size():
+					break
+				while running and alive >= max_alive:
+					await _wait(0.25)
+				if not running:
+					return
+				_spawn(queue[i])
+				i += 1
 			await _wait(spawn_interval)
-
+			
 		while running and remaining > 0:
 			await _wait(0.25)
 		if running:
 			wave_cleared.emit(wave)
+			if not fixed_waves.is_empty() and wave >= fixed_waves.size():
+				running = false
+				all_waves_cleared.emit()
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, false).timeout   # false = respects pause

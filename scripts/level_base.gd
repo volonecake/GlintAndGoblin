@@ -1,7 +1,7 @@
 extends Node2D
 
-@export var level_title := ""                      ## shown in the banner, e.g. "The Shallows"
-@export var level_rect := Rect2i(0, 0, 1280, 768)  ## fallback if the Floor layer is empty
+@export var level_title := ""                      # shown in the banner, e.g. "The Shallows"
+@export var level_rect := Rect2i(0, 0, 1280, 768)  # fallback if the Floor layer is empty
 
 @onready var player: Player = $Entities/Player
 @onready var camera: GameCamera = $Entities/Player/GameCamera
@@ -11,7 +11,6 @@ extends Node2D
 @onready var game_over = $GameOver
 @onready var hearts: HeartsDisplay = $HUD/Hearts
 @onready var wave_label: Label = $HUD/Labels/WaveLabel
-@onready var enemies_label: Label = $HUD/Labels/EnemiesLabel
 @onready var banner: Label = $HUD/Banner
 @onready var fade: ColorRect = $HUD/Fade
 
@@ -28,8 +27,6 @@ func _ready() -> void:
 	hearts.set_health(player.health, player.max_health)
 
 	wave_manager.wave_started.connect(_on_wave_started)
-	wave_manager.enemies_changed.connect(
-		func(n: int): enemies_label.text = "Enemies: %d" % n)
 	wave_manager.all_waves_cleared.connect(_on_all_waves_cleared)
 	door.entered.connect(_on_door_entered)
 

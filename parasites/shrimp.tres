@@ -5,3 +5,4 @@
 [resource]
 script = ExtResource("1_3ho3t")
 display_name = "Shrimp"
+extra_fireballs = 2

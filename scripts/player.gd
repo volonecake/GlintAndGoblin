@@ -20,6 +20,7 @@ extends CharacterBody2D
 @export var fire_rate: float = 4.0         # shots per second
 @export var fireball_speed: float = 220.0
 @export var muzzle_distance: float = 14.0  # how far from the player's center the fireball spawns
+@export var spread_deg: float = 12.0   # angle between fireballs
 
 @export_group("Health")
 @export var max_health: int = 5
@@ -60,6 +61,8 @@ func _ready() -> void:
 	base_roll_cooldown = roll_cooldown
 	base_max_health = max_health
 	parasites = RunState.parasites.duplicate()
+	if parasites.is_empty():
+		parasites = [RunState.SHRIMP]   # this is for arena mode since arena doesnt call RunState. defaults to the shrimp parasite.
 	recalc_stats()
 	health = max_health
 
@@ -115,7 +118,7 @@ func _shoot() -> void:
 	var aim := _aim_dir()
 	for i in count:
 		# spread the bullets evenly around the aim direction (around 10 degrees apart). this will make the game look more like a bullet hell with bulets being less precise iykwim.
-		var offset_deg := (i - (count - 1) / 2.0) * 10.0
+		var offset_deg := (i - (count - 1) / 2.0) * spread_deg
 		var dir := aim.rotated(deg_to_rad(offset_deg))
 		var fb: Projectile = fireball_scene.instantiate()
 		fb.global_position = global_position + aim * muzzle_distance
