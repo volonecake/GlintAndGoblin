@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cyqokri0rch7q"]
+
+[ext_resource type="PackedScene" uid="uid://bqdrhn0oijwb2" path="res://scenes/enemy.tscn" id="1_5v7j2"]
+[ext_resource type="Script" uid="uid://depf6h08uuv0p" path="res://scripts/mouse.gd" id="2_ouscy"]
+[ext_resource type="PackedScene" uid="uid://byu1gm021s4b6" path="res://scenes/jelly_bomb.tscn" id="3_iog6k"]
+[ext_resource type="Texture2D" uid="uid://buhqwqfpumw3h" path="res://textures/RAT.png" id="3_xa71f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iog6k"]
+atlas = ExtResource("3_xa71f")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dexx5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iog6k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Mouse" unique_id=666423649 instance=ExtResource("1_5v7j2")]
+script = ExtResource("2_ouscy")
+bomb_scene = ExtResource("3_iog6k")
+throw_interval = 3.0
+windup = 0.5
+preferred_distance = 150.0
+distance_tolerance = 30.0
+max_throw_range = 220.0
+scatter = 12.0
+step_rate = 5.0
+limp_angle_deg = 8.0
+bob_height = 1.5
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=908665361]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_dexx5")

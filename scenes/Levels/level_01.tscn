@@ -104,6 +104,7 @@ metadata/_custom_type_script = "uid://240px00d1s3j"
 
 [node name="level_01" type="Node2D" unique_id=578114301]
 script = ExtResource("1_lupcc")
+level_title = "The Shallows"
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=1984970456]
 position = Vector2(8, 8)

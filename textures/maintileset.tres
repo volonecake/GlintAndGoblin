@@ -52,6 +52,8 @@ texture_region_size = Vector2i(32, 32)
 4:1/0 = 0
 6:0/0 = 0
 7:0/0 = 0
+7:5/0 = 0
+7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -16, -16, 16, -16, 16, 16)
 
 [resource]
 physics_layer_0/collision_layer = 1

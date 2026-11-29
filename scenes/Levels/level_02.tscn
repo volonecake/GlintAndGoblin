@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cxpe34gj2v8vy"]
 
 [ext_resource type="TileSet" uid="uid://dr1424hoby5w4" path="res://textures/maintileset.tres" id="1_jpgiy"]
+[ext_resource type="Script" uid="uid://d0ftyfkq41of5" path="res://scripts/level_base.gd" id="1_us0py"]
 [ext_resource type="PackedScene" uid="uid://cpod237j4a3xn" path="res://scenes/player.tscn" id="2_us0py"]
 [ext_resource type="Script" uid="uid://cqx221tvo8aok" path="res://scripts/door.gd" id="3_146mk"]
 [ext_resource type="Texture2D" uid="uid://cu8b8wcjli8h7" path="res://textures/playeranims/door-glintandgoblin.png" id="4_tjyc7"]
@@ -32,7 +33,7 @@ metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
 [sub_resource type="Resource" id="Resource_a820c"]
 script = ExtResource("8_22c2p")
 enemy = SubResource("Resource_vrlc5")
-count = 8
+count = 10
 metadata/_custom_type_script = "uid://05r4blk04snx"
 
 [sub_resource type="Resource" id="Resource_u2nt4"]
@@ -51,7 +52,7 @@ metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
 [sub_resource type="Resource" id="Resource_jf7ai"]
 script = ExtResource("8_22c2p")
 enemy = SubResource("Resource_rn3g4")
-count = 8
+count = 10
 metadata/_custom_type_script = "uid://05r4blk04snx"
 
 [sub_resource type="Resource" id="Resource_dwcww"]
@@ -62,7 +63,7 @@ metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
 [sub_resource type="Resource" id="Resource_sniy4"]
 script = ExtResource("8_22c2p")
 enemy = SubResource("Resource_dwcww")
-count = 12
+count = 16
 metadata/_custom_type_script = "uid://05r4blk04snx"
 
 [sub_resource type="Resource" id="Resource_sb2wb"]
@@ -78,7 +79,7 @@ metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
 [sub_resource type="Resource" id="Resource_5neio"]
 script = ExtResource("8_22c2p")
 enemy = SubResource("Resource_agiij")
-count = 15
+count = 20
 metadata/_custom_type_script = "uid://05r4blk04snx"
 
 [sub_resource type="Resource" id="Resource_6wgcq"]
@@ -91,7 +92,7 @@ metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
 [sub_resource type="Resource" id="Resource_fclia"]
 script = ExtResource("8_22c2p")
 enemy = SubResource("Resource_6wgcq")
-count = 12
+count = 18
 metadata/_custom_type_script = "uid://05r4blk04snx"
 
 [sub_resource type="Resource" id="Resource_8gsr0"]
@@ -99,9 +100,38 @@ script = ExtResource("7_irlex")
 groups = Array[ExtResource("8_22c2p")]([SubResource("Resource_5neio"), SubResource("Resource_fclia")])
 metadata/_custom_type_script = "uid://240px00d1s3j"
 
+[sub_resource type="Resource" id="Resource_k23tn"]
+script = ExtResource("6_w08cu")
+scene = ExtResource("9_2rng3")
+metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
+
+[sub_resource type="Resource" id="Resource_ysyl3"]
+script = ExtResource("8_22c2p")
+enemy = SubResource("Resource_k23tn")
+count = 25
+metadata/_custom_type_script = "uid://05r4blk04snx"
+
+[sub_resource type="Resource" id="Resource_m51sa"]
+script = ExtResource("6_w08cu")
+scene = ExtResource("10_2lmpx")
+metadata/_custom_type_script = "uid://dc7c6ampv6uh8"
+
+[sub_resource type="Resource" id="Resource_ti5rp"]
+script = ExtResource("8_22c2p")
+enemy = SubResource("Resource_m51sa")
+count = 25
+metadata/_custom_type_script = "uid://05r4blk04snx"
+
+[sub_resource type="Resource" id="Resource_wpvqh"]
+script = ExtResource("7_irlex")
+groups = Array[ExtResource("8_22c2p")]([SubResource("Resource_ysyl3"), SubResource("Resource_ti5rp")])
+metadata/_custom_type_script = "uid://240px00d1s3j"
+
 [sub_resource type="LabelSettings" id="LabelSettings_ie4xx"]
 
 [node name="level_02" type="Node2D" unique_id=931765767]
+script = ExtResource("1_us0py")
+level_title = "The Hallway"
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=377118982]
 position = Vector2(8, 8)
@@ -147,6 +177,7 @@ script = ExtResource("3_146mk")
 blocker_shape = NodePath("Blocker/CollisionShape2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="Door" unique_id=2110359051]
+z_index = -1
 texture = ExtResource("4_tjyc7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=815307922]
@@ -162,10 +193,10 @@ script = ExtResource("5_vs0pi")
 entities = NodePath("../Entities")
 spawn_points = NodePath("../SpawnPoints")
 enemy_pool = Array[ExtResource("6_w08cu")]([null])
-fixed_waves = Array[ExtResource("7_irlex")]([SubResource("Resource_u2nt4"), SubResource("Resource_sb2wb"), SubResource("Resource_8gsr0")])
+fixed_waves = Array[ExtResource("7_irlex")]([SubResource("Resource_u2nt4"), SubResource("Resource_sb2wb"), SubResource("Resource_8gsr0"), SubResource("Resource_wpvqh")])
 base_budget = 12
 budget_per_wave = 4
-max_alive = 50
+max_alive = 200
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1268683497]
 
